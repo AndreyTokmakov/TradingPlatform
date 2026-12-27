@@ -14,7 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(TRADING_PLATFORM_BUILD_TESTS
       "Build unit and integration tests"
-      OFF
+      ON
 )
 
 option(TRADING_PLATFORM_BUILD_BENCHMARKS

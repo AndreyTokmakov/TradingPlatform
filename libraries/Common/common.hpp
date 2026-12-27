@@ -7,8 +7,8 @@ Description : common.hpp
 
 #pragma once
 
-#include "common/condition_variable_queue.hpp"
-#include "common/worker.hpp"
+#include "condition_variable_queue.hpp"
+#include "worker.hpp"
 
 namespace trading::common
 {
