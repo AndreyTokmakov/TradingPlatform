@@ -11,7 +11,7 @@ namespace
 
     void runTests()
     {
-#if 0
+#if 1
         order_validation::testInvalidInstrument();
         order_validation::testInvalidQuantity();
         order_validation::testInvalidLimitPrice();
@@ -23,7 +23,7 @@ namespace
         order_validation::testOrderIdNotConsumedOnValidationFailure();
 #endif
 
-#if 0
+#if 1
         order_creation::testValidOrderCreation();
         order_creation::testOrderIdIncrement();
         order_creation::testMultipleOrdersCreation();
@@ -35,7 +35,7 @@ namespace
         order_creation::testOrderCreationDoesNotModifyPosition();
 #endif
 
-#if 0
+#if 1
         risk_management::testMaxOrderQuantityExceeded();
         risk_management::testMaxOrderQuantityAccepted();
         risk_management::testMaxPositionQuantityExceeded();
@@ -49,7 +49,7 @@ namespace
         risk_management::testOrderIdNotConsumedOnRiskRejection();
 #endif
 
-#if 0
+#if 1
         order_submission::testOrderSubmissionSuccess();
         order_submission::testOrderSubmissionRejected();
         order_submission::testOrderSubmissionExchangeOrderId();
@@ -77,7 +77,7 @@ namespace
         execution_reports::testExecutionReportStatusConsistency();
 #endif
 
-#if 0
+#if 1
         order_lifecycle::testCancelFilledOrder();
         order_lifecycle::testCancelPartiallyFilledOrder();
         order_lifecycle::testCancelStrategyOwnership();
@@ -98,7 +98,7 @@ namespace
         order_lifecycle::testLateExecutionReportAfterCancel();
 #endif
 
-#if 0
+#if 1
         order_modification::TestReplaceOrderPrice();
         order_modification::TestReplaceOrderQuantity();
         order_modification::TestReplaceOrderPriceAndQuantity();
@@ -120,8 +120,6 @@ namespace
 #endif
     }
 }
-
-
 
 int main([[maybe_unused]] const int argc,
         [[maybe_unused]] char** argv)

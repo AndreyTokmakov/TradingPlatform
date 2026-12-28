@@ -28,6 +28,16 @@ namespace
     }
 }
 
+
+
+
+// TODO:
+//  - OMS: gateway_event.hpp  должен оставить в OMS ???
+//  - OMS Tests:  где оставить test_order_management_system.hpp
+//  - OMS Tests:  test_support нужно перести куда то ??
+
+
+
 int main([[maybe_unused]] const int argc,
         [[maybe_unused]] char** argv)
 {

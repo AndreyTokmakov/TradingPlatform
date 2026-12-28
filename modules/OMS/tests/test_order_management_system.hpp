@@ -14,15 +14,15 @@ namespace trading::tests
     {
     public:
         explicit TestOrderManagementSystem(order_management::OrderManagementSystem& oms) noexcept :
-            oms { oms }
+            orderManagementSystem { oms }
         {
         }
 
         [[nodiscard]]
         const order_management::Order* findOrder(const OrderId orderId) const noexcept
         {
-            const auto iterator = oms.orders.find(orderId);
-            if (iterator == oms.orders.end()) {
+            const auto iterator = orderManagementSystem.orders.find(orderId);
+            if (iterator == orderManagementSystem.orders.end()) {
                 return nullptr;
             }
 
@@ -32,13 +32,13 @@ namespace trading::tests
         [[nodiscard]]
         std::size_t orderCount() const noexcept
         {
-            return oms.orders.size();
+            return orderManagementSystem.orders.size();
         }
 
         [[nodiscard]]
         OrderId nextOrderId() const noexcept
         {
-            return oms.nextOrderIdValue;
+            return orderManagementSystem.nextOrderIdValue;
         }
 
         [[nodiscard]]
@@ -51,20 +51,20 @@ namespace trading::tests
         [[nodiscard]]
         const position::Position* findPosition(const InstrumentId instrument) const noexcept
         {
-            return oms.positionManager.find(instrument);
+            return orderManagementSystem.positionManager.find(instrument);
         }
 
         void processStrategyCommand(const order_management::StrategyOrderCommand& command) const
         {
-            oms.process(command);
+            orderManagementSystem.process(command);
         }
 
         void processExecutionResult(const execution::ExecutionResult& result) const
         {
-            oms.process(result);
+            orderManagementSystem.process(result);
         }
 
     private:
-        order_management::OrderManagementSystem& oms;
+        order_management::OrderManagementSystem& orderManagementSystem;
     };
 }

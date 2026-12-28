@@ -1,7 +1,7 @@
 #include "oms_fixture.hpp"
 #include "test_support/testing.hpp"
 
-namespace oms::risk_management
+namespace
 {
     using namespace trading;
 
@@ -50,11 +50,11 @@ namespace oms::risk_management
     }
 
     [[nodiscard]]
-    config::Config makeConfig(const RiskLimits& limits)
+    order_management::OmsSettings makeOmsConfig([[maybe_unused]] const RiskLimits& limits)
     {
-        config::Config cfg {};
-        cfg.riskLimits = limits;
-        return cfg;
+        return order_management::OmsSettings {
+            .riskLimits = limits
+        };
     }
 
     [[nodiscard]]
@@ -90,7 +90,7 @@ namespace oms::risk_management
 
     [[nodiscard]]
     StrategyOrderEvent checkAcceptedEvent(tests::OmsFixture& fixture,
-                            const std::source_location location = std::source_location::current())
+                                          const std::source_location location = std::source_location::current())
     {
         const StrategyOrderEvent event = popOrderEvent(fixture);
         AssertEqual(OrderStatus::PendingNew, event.status, testing::Action::Terminate, location);
@@ -110,7 +110,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -131,7 +131,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -141,7 +141,7 @@ namespace oms::risk_management
         fixture.stop();
 
         const StrategyOrderEvent event = checkAcceptedEvent(fixture);
-        const CreateOrderCommand command = popCreateOrderCommand(fixture);
+        const CreateOrderCommand _ = popCreateOrderCommand(fixture);
 
         AssertNotEqual(OrderId {}, event.orderId);
         AssertEqual(std::size_t { 1 }, fixture.orderCount());
@@ -155,7 +155,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -176,7 +176,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -186,7 +186,7 @@ namespace oms::risk_management
         fixture.stop();
 
         const StrategyOrderEvent event = checkAcceptedEvent(fixture);
-        const CreateOrderCommand command = popCreateOrderCommand(fixture);
+        const CreateOrderCommand _ = popCreateOrderCommand(fixture);
 
         AssertNotEqual(OrderId {}, event.orderId);
         AssertEqual(std::size_t { 1 }, fixture.orderCount());
@@ -200,7 +200,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -222,7 +222,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -247,7 +247,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -268,7 +268,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -292,7 +292,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -313,7 +313,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         fixture.sendStrategyCommand(makeRequest({
@@ -334,7 +334,7 @@ namespace oms::risk_management
             .maxNotional = Price { 1'000'000 }
         };
 
-        const config::Config cfg = makeConfig(limits);
+        const order_management::OmsSettings cfg = makeOmsConfig(limits);
         tests::OmsFixture fixture { cfg };
 
         const OrderId expectedOrderId = fixture.nextOrderId();

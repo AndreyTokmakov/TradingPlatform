@@ -41,13 +41,12 @@ if(TRADING_PLATFORM_BUILD_TESTS)
     add_executable(TradingOMSTests
         tests/test_main.cpp
         tests/test_execution_reports.cpp
-
-        # tests/test_order_creation.cpp
-        # tests/test_order_lifecycle.cpp
-        # tests/test_order_modification.cpp
-        # tests/test_order_submission.cpp
-        # tests/test_order_validation.cpp
-        # tests/test_risk_management.cpp
+        tests/test_order_creation.cpp
+        tests/test_order_lifecycle.cpp
+        tests/test_order_modification.cpp
+        tests/test_order_submission.cpp
+        tests/test_order_validation.cpp
+        tests/test_risk_management.cpp
 
         # tests/test_oms_events.cpp
         # tests/test_mass_operations.cpp
