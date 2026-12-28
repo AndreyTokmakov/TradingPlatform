@@ -1,26 +1,26 @@
-add_library(TradingOMSModule STATIC
-    src/order_management_system.cpp
-    src/position/position.cpp
-    src/position/position_manager.cpp
-    src/risk/risk_manager.cpp
-
-    include/order_gateway.hpp
-    include/gateway_event.hpp
+add_library(OMSModule
+    STATIC
+        src/order_management_system.cpp
+        src/position/position.cpp
+        src/position/position_manager.cpp
+        src/risk/risk_manager.cpp
+        include/order_gateway.hpp
+        include/gateway_event.hpp
 )
 
-target_include_directories(TradingOMSModule
+target_include_directories(OMSModule
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_compile_features(TradingOMSModule
+target_compile_features(OMSModule
     PUBLIC
         cxx_std_26
 )
 
-target_link_libraries(TradingOMSModule
+target_link_libraries(OMSModule
     PUBLIC
         TradingCore
         TradingCommon
@@ -38,7 +38,7 @@ target_link_libraries(TradingOMSModule
 
 message("TRADING_PLATFORM_BUILD_TESTS = ${TRADING_PLATFORM_BUILD_TESTS}")
 if(TRADING_PLATFORM_BUILD_TESTS)
-    add_executable(TradingOMSTests
+    add_executable(OMSModuleTests
         tests/test_main.cpp
         tests/test_execution_reports.cpp
         tests/test_order_creation.cpp
@@ -55,26 +55,26 @@ if(TRADING_PLATFORM_BUILD_TESTS)
         # tests/test_strategy_events.cpp
     )
 
-    target_include_directories(TradingOMSTests
+    target_include_directories(OMSModuleTests
         PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/tests
     )
 
-    target_compile_features(TradingOMSTests
+    target_compile_features(OMSModuleTests
         PRIVATE
             cxx_std_26
     )
 
-    target_link_libraries(TradingOMSTests
+    target_link_libraries(OMSModuleTests
         PRIVATE
             pthread
-            TradingOMSModule
+            OMSModule
             TradingTesting
             TradingPlatformCompilerOptions
     )
 
     add_test(
-        NAME TradingOMSTests
-        COMMAND TradingOMSTests
+        NAME OMSModuleTests
+        COMMAND OMSModuleTests
     )
 endif()

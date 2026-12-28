@@ -42,9 +42,13 @@ int main([[maybe_unused]] const int argc,
         [[maybe_unused]] char** argv)
 {
 
+    [[maybe_unused]]
     trading::common::ErrorCode error_code = trading::common::ErrorCode::InvalidArgument;
 
+    [[maybe_unused]]
     trading::execution::CancelOrderCommand cancel_order_command;
+
+    [[maybe_unused]]
     trading::market_data::MarketEvent market_event;
 
 

@@ -21,7 +21,54 @@ include(cmake/CompilerOptions.cmake)
 include(cmake/Dependencies.cmake)
 
 set(CMAKE_CXX_STANDARD 26)
-add_compile_options(-c -Wall -O3 -std=c++26)
+add_compile_options(-c
+    -Wall
+    -Wextra
+    -Wpedantic
+
+    # C++ correctness
+    -Wshadow
+    -Wstrict-aliasing
+    -Wold-style-cast
+    -Wzero-as-null-pointer-constant
+    -Woverloaded-virtual
+    -Wnon-virtual-dtor
+    -Wdelete-non-virtual-dtor
+    -Wctor-dtor-privacy
+    -Wuseless-cast
+    -Wextra-semi
+
+    # Logical errors
+    -Wduplicated-cond
+    -Wduplicated-branches
+    -Wlogical-op
+    -Wswitch-enum
+    -Wempty-body
+
+    # Type conversions
+    -Wconversion
+    -Wsign-conversion
+    -Wdouble-promotion
+
+    # Memory and alignment
+    -Wcast-qual
+    -Wcast-align
+    -Wnull-dereference
+    -Walloca
+    -Wvla
+    -Wpacked
+    -Wpacked-not-aligned
+    -Wmismatched-new-delete
+    -Walloc-zero
+
+    # Control flow
+    -Wimplicit-fallthrough
+    -Wterminate
+    -Werror=return-type
+
+    -O3
+    -std=c++26
+)
 
 add_subdirectory(libraries/Core)
 add_subdirectory(libraries/Common)
