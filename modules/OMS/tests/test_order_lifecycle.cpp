@@ -5,8 +5,8 @@ Author      : Andrei Tokmakov
 Description : OMS Order lifecycle tests
 ============================================================================**/
 
-#include "oms_fixture.hpp"
-#include "test_support/testing.hpp"
+#include "test_support/oms_fixture.hpp"
+#include "testing.hpp"
 
 #include <array>
 #include <cstddef>

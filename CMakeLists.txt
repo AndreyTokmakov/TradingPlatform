@@ -30,6 +30,7 @@ add_subdirectory(libraries/Metrics)
 add_subdirectory(libraries/Configuration)
 add_subdirectory(libraries/Network)
 add_subdirectory(libraries/Messages)
+add_subdirectory(libraries/Testing)
 
 # ---------------------------------------------------------------------------
 # Modules

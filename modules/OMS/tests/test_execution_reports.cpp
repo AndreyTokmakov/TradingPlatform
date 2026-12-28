@@ -5,8 +5,8 @@ Author      : Andrei Tokmakov
 Description : OMS order creation tests
 ============================================================================**/
 
-#include "oms_fixture.hpp"
-#include "test_support/testing.hpp"
+#include "test_support/oms_fixture.hpp"
+#include "testing.hpp"
 
 #include <source_location>
 #include <string>

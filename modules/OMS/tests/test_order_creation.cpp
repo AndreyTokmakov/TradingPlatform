@@ -6,10 +6,10 @@ Version     : 1.0
 Description : OMS order creation tests
 ============================================================================**/
 
-#include "oms_fixture.hpp"
-#include "test_support/testing.hpp"
+#include "test_support/oms_fixture.hpp"
+#include "testing.hpp"
 
-namespace oms::order_creation
+namespace
 {
     using namespace trading;
     using testing::AssertEqual;

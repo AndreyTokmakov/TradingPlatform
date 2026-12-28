@@ -69,6 +69,7 @@ if(TRADING_PLATFORM_BUILD_TESTS)
         PRIVATE
             pthread
             TradingOMSModule
+            TradingTesting
             TradingPlatformCompilerOptions
     )
 

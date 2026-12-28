@@ -1,5 +1,5 @@
-#include "oms_fixture.hpp"
-#include "test_support/testing.hpp"
+#include "test_support/oms_fixture.hpp"
+#include "testing.hpp"
 
 namespace
 {

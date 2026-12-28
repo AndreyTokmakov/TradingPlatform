@@ -4,8 +4,8 @@ Created on  : 10.12.2026
 Author      : Andrei Tokmakov
 ============================================================================**/
 
-#include "oms_fixture.hpp"
-#include "test_support/testing.hpp"
+#include "test_support/oms_fixture.hpp"
+#include "testing.hpp"
 
 #include <source_location>
 
