@@ -55,7 +55,7 @@ namespace trading::network
     struct HttpResponse
     {
         std::uint32_t status { 0 };
-        std::vector<std::pair<std::string, std::string>> headers;
+        std::vector<std::pair<std::string, std::string>> headers {};
         std::string body {};
     };
 
@@ -67,7 +67,7 @@ namespace trading::network
         using Response = std::expected<HttpResponse, RestFailure>;
         using ResponseHandler = std::function<void(Response)>;
 
-        RestClient(boost::asio::io_context& ioContext, boost::asio::ssl::context& sslContext);
+        RestClient(boost::asio::io_context& ioCtx, boost::asio::ssl::context& sslCtx);
         ~RestClient();
 
         RestClient(const RestClient&) = delete;

@@ -36,7 +36,6 @@ target_link_libraries(OMSModule
 # Tests
 # ---------------------------------------------------------------------------
 
-message("TRADING_PLATFORM_BUILD_TESTS = ${TRADING_PLATFORM_BUILD_TESTS}")
 if(TRADING_PLATFORM_BUILD_TESTS)
     add_executable(OMSModuleTests
         tests/test_main.cpp

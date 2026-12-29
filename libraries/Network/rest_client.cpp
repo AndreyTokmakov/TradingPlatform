@@ -275,9 +275,9 @@ namespace trading::network
         State state { State::Idle };
     };
 
-    RestClient::RestClient(asio::io_context& ioContext, ssl::context& sslContext)
-        : ioContext(ioContext),
-          sslContext(sslContext)
+    RestClient::RestClient(asio::io_context& ioCtx, ssl::context& sslCtx)
+        : ioContext(ioCtx),
+          sslContext(sslCtx)
     {
     }
 

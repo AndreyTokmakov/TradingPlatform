@@ -14,6 +14,13 @@ target_compile_features(TradingNetwork
         cxx_std_26
 )
 
+target_compile_options(TradingNetwork
+    PRIVATE
+        -Wno-null-dereference
+        -Wno-shadow
+        -Wno-old-style-cast
+)
+
 target_link_libraries(TradingNetwork
     PUBLIC
         TradingBoost

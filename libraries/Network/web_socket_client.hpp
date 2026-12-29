@@ -26,10 +26,10 @@ namespace trading::network
     public:
         using MessageHandler = std::function<void(std::string)>;
 
-        WebSocketClient(boost::asio::io_context& ioContext,
-                        boost::asio::ssl::context& sslContext,
-                        std::string host,
-                        std::string port,
+        WebSocketClient(boost::asio::io_context& ioCtx,
+                        boost::asio::ssl::context& sslCtx,
+                        std::string serverHost,
+                        std::string serverPort,
                         std::string target);
         ~WebSocketClient();
 

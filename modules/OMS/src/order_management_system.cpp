@@ -569,9 +569,14 @@ namespace trading::order_management
             case OrderStatus::PendingReplace:
                 return true;
 
-            default:
+            case OrderStatus::Filled:
+            case OrderStatus::Canceled:
+            case OrderStatus::Rejected:
+            case OrderStatus::Expired:
+            case OrderStatus::Unknown:
                 return false;
         }
+        return false;
     }
 
     bool OrderManagementSystem::isTerminal(const OrderStatus status) noexcept
@@ -584,9 +589,15 @@ namespace trading::order_management
             case OrderStatus::Expired:
                 return true;
 
-            default:
+            case OrderStatus::PendingNew:
+            case OrderStatus::New:
+            case OrderStatus::PartiallyFilled:
+            case OrderStatus::PendingCancel:
+            case OrderStatus::PendingReplace:
+            case OrderStatus::Unknown:
                 return false;
         }
+        return false;
     }
 
     OrderStatus OrderManagementSystem::statusAfterCancelRejection(

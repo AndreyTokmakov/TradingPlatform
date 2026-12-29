@@ -47,17 +47,17 @@ namespace trading::network
 
         WebSocketSession(net::io_context& ioContext,
                          ssl::context& sslContext,
-                         std::string host,
-                         std::string port,
+                         std::string dstHost,
+                         std::string dstPort,
                          std::string target,
-                         MessageHandler handler)
+                         MessageHandler msgHandler)
             : strand { net::make_strand(ioContext) },
               resolver { ioContext },
               stream { ioContext, sslContext },
-              host { std::move(host) },
-              port { std::move(port) },
+              host { std::move(dstHost) },
+              port { std::move(dstPort) },
               target { std::move(target) },
-              handler { std::move(handler) }
+              handler { std::move(msgHandler) }
         {
         }
 
@@ -272,16 +272,16 @@ namespace trading::network
         bool writing { false };
     };
 
-    WebSocketClient::WebSocketClient(net::io_context& ioContext,
-                                     ssl::context& sslContext,
-                                     std::string host,
-                                     std::string port,
-                                     std::string target)
-        : ioContext(ioContext),
-          sslContext(sslContext),
-          host(std::move(host)),
-          port(std::move(port)),
-          target(std::move(target))
+    WebSocketClient::WebSocketClient(net::io_context& ioCtx,
+                                     ssl::context& sslCtx,
+                                     std::string serverHost,
+                                     std::string serverPort,
+                                     std::string target) :
+          ioContext { ioCtx },
+          sslContext { sslCtx },
+          host { std::move(serverHost) },
+          port { std::move(serverPort) },
+          target { std::move(target) }
     {
     }
 

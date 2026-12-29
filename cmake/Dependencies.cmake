@@ -10,7 +10,7 @@ include(FetchContent)
 add_library(TradingFmt INTERFACE)
 
 target_include_directories(TradingFmt
-    INTERFACE
+    SYSTEM INTERFACE
         "${THIRD_PARTY_DIR}/fmt/include"
 )
 
@@ -18,7 +18,7 @@ target_include_directories(TradingFmt
 add_library(TradingSpdlog INTERFACE)
 
 target_include_directories(TradingSpdlog
-    INTERFACE
+    SYSTEM INTERFACE
         "${THIRD_PARTY_DIR}/spdlog/include"
 )
 
@@ -31,7 +31,7 @@ target_link_libraries(TradingSpdlog
 add_library(TradingJson INTERFACE)
 
 target_include_directories(TradingJson
-    INTERFACE
+    SYSTEM INTERFACE
         "${THIRD_PARTY_DIR}/json/include"
 )
 
@@ -40,6 +40,8 @@ target_include_directories(TradingJson
 # ---------------------------------------------------------------------------
 
 message(STATUS "[dependency] finding Boost")
+
+cmake_policy(SET CMP0167 NEW)
 
 find_package(Boost 1.86 QUIET COMPONENTS
     asio
@@ -59,6 +61,7 @@ if(NOT Boost_FOUND)
             GIT_SHALLOW TRUE
             GIT_PROGRESS TRUE
             GIT_SUBMODULES_RECURSE TRUE
+            SYSTEM
     )
 
     FetchContent_MakeAvailable(boost)
@@ -74,7 +77,7 @@ endif()
 add_library(TradingBoost INTERFACE)
 
 target_link_libraries(TradingBoost
-        INTERFACE
+    INTERFACE
         Boost::headers
         Boost::asio
         Boost::beast

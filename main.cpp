@@ -13,6 +13,7 @@
 
 namespace
 {
+    [[maybe_unused]]
     [[nodiscard]]
     trading::order_management::OmsSettings makeOmsSettings(const trading::config::OmsConfig& config)
     {
