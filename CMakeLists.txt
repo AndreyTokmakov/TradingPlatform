@@ -84,7 +84,7 @@ add_subdirectory(libraries/Testing)
 # ---------------------------------------------------------------------------
 
 add_subdirectory(modules/OMS)
-# add_subdirectory(modules/Strategy)
+add_subdirectory(modules/Strategy)
 
 # ---------------------------------------------------------------------------
 # Applications

@@ -2,14 +2,8 @@ add_library(StrategyModule
     STATIC
         src/signal.hpp
         src/imbalance_strategy.cpp
-        src/strategy_executor.cpp
+        src/strategy_module.hpp
         src/strategy_module.cpp
-        # src/order_management_system.cpp
-        # src/position/position.cpp
-        # src/position/position_manager.cpp
-        # src/risk/risk_manager.cpp
-        # include/order_gateway.hpp
-        # include/gateway_event.hpp
 )
 
 target_include_directories(StrategyModule

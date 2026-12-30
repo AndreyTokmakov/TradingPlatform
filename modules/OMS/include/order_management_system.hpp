@@ -3,6 +3,8 @@
 
 #include "common.hpp"
 #include "worker.hpp"
+#include "logger.hpp"
+#include "config.hpp"
 
 #include "Execution/execution_command.hpp"
 #include "Execution/execution_event.hpp"
@@ -13,8 +15,6 @@
 #include "position_manager.hpp"
 #include "risk_manager.hpp"
 #include "metrics_collector.hpp"
-#include "logger.hpp"
-#include "config.hpp"
 
 #include <map>
 #include <variant>

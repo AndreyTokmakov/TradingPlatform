@@ -7,12 +7,15 @@ Description : Executes strategy processing on the strategy thread.
 
 #pragma once
 
-#include "MarketData/market_event.hpp"
-#include "config.hpp"
-#include "imbalance_strategy.hpp"
 #include "common.hpp"
-#include "strategy_executor.hpp"
+#include "worker.hpp"
+#include "logger.hpp"
+#include "config.hpp"
 
+#include "MarketData/market_event.hpp"
+#include "Strategy/strategy_event.hpp"
+#include "Strategy/strategy_order_command.hpp"
+#include "imbalance_strategy.hpp"
 
 namespace trading::strategy
 {
@@ -20,19 +23,36 @@ namespace trading::strategy
     {
     public:
         StrategyModule(const config::StrategyConfig& strategyConfig,
-                       common::Queue<market_data::MarketEvent>& strategyEventQueue,
-                       common::Queue<execution::ExecutionWorkItem>& executionQueue);
+                       common::CVQueue<market_data::MarketEvent>& queueMarketEvents,
+                       common::CVQueue<strategy::StrategyEvent>& queueStrategyEvents,
+                       common::CVQueue<order_management::StrategyOrderCommand>& queueOrderCmd);
 
     private:
         friend struct Worker;
+
         void run() const;
+
+        void process(const market_data::MarketEvent& marketEvent) const;
+        void process(const strategy::StrategyEvent& omsStrategyEvent) const;
+
+        void execute(Signal signal, const market_data::MarketEvent& event) const;
+
+    private:
+
+        static constexpr size_t marketEventsBatchSize = 8;
+        static constexpr size_t omsStrategyEventsBatchSize = 2;
 
     private:
 
         ImbalanceStrategy strategy;
-        StrategyExecutor executor;
 
-        common::Queue<market_data::MarketEvent>& marketEventQueue;
-        common::Queue<execution::ExecutionWorkItem>& executionQueue;
+        /** From BookBuilder --> Strategy Module **/
+        common::CVQueue<market_data::MarketEvent>& marketEventsQueue;
+
+        /** Common event type used for communication from OMS --> Strategy Module **/
+        common::CVQueue<strategy::StrategyEvent>& strategyEventsQueue;
+
+        /** From Strategy Module --> OMS **/
+        common::CVQueue<order_management::StrategyOrderCommand>& executionCommandQueue;
     };
 }

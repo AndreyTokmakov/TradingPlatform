@@ -107,10 +107,10 @@ namespace trading::order_management
         StrategyOrderCommand strategyEvent;
         ExecutionResult executionResult;
 
+        bool processed = false;
         while (true)
         {
-            bool processed = false;
-
+            processed = false;
             for (size_t i = 0; i < strategyBatchSize; ++i)
             {
                 if (!strategyOmsQueue.tryPop(strategyEvent))
