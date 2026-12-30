@@ -235,7 +235,8 @@ namespace trading::network
             write();
         }
 
-        void fail(const std::string_view operation, const beast::error_code& errorCode)
+        void fail([[maybe_unused]] const std::string_view operation,
+                  const beast::error_code& errorCode)
         {
             if (errorCode != net::error::operation_aborted) {
                 // TODO: Logging

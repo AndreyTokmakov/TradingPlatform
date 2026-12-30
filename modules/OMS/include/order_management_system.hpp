@@ -7,8 +7,9 @@
 #include "Execution/execution_command.hpp"
 #include "Execution/execution_event.hpp"
 #include "Strategy/strategy_event.hpp"
+#include "Strategy/strategy_order_command.hpp"
+#include "Oms/order.hpp"
 
-#include "order.hpp"
 #include "position_manager.hpp"
 #include "risk_manager.hpp"
 #include "metrics_collector.hpp"
@@ -25,15 +26,6 @@ namespace trading::tests
 
 namespace trading::order_management
 {
-
-
-    using StrategyOrderCommand = std::variant<
-        OrderRequest,
-        OrderCancelRequest,
-        OrderReplaceRequest,
-        OrderCancelAllRequest,
-        OrderMassReplaceRequest
-    >;
     using execution::ExecutionResult;
 
     /**

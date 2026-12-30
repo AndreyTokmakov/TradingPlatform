@@ -7,9 +7,10 @@ Description : order_gateway.hpp
 
 #pragma once
 
-#include "order.hpp"
+#include "Oms/order.hpp"
+#include "price.hpp"
+#include "quantity.hpp"
 
-#include <cstdint>
 #include <expected>
 #include <functional>
 #include <string>

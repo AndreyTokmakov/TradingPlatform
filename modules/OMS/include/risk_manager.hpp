@@ -7,9 +7,10 @@ Description : risk_manager.hpp
 
 #pragma once
 
-#include "order.hpp"
+#include "Oms/order.hpp"
+
 #include "position.hpp"
-#include "../src/risk/risk.hpp"
+#include "risk.hpp"
 #include "risk_limits.hpp"
 
 namespace trading::risk
