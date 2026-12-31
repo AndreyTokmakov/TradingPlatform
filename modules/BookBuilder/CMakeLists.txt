@@ -2,6 +2,13 @@ add_library(BookBuilderModule
     STATIC
         src/book_builder_module.cpp
         include/book_builder_module.hpp
+        include/order_book.hpp
+        src/order_book.cpp
+        src/book_builder.cpp
+        src/book_builder.hpp
+
+        src/market_event_dispatcher.hpp
+        src/market_event_dispatcher.cpp
 )
 
 target_include_directories(BookBuilderModule
