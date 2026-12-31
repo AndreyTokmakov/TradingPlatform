@@ -8,7 +8,7 @@
 #include "MarketData/market_event.hpp"
 #include "Strategy/strategy_event.hpp"
 #include "config.hpp"
-#include "modules/OMS/include/order_management_system.hpp"
+#include "modules/OMS/include/order_management_module.hpp"
 
 
 namespace
@@ -34,13 +34,8 @@ namespace
 
 // TODO:
 //  - OMS: gateway_event.hpp  должен оставить в OMS ???
-//  - OMS Tests:  где оставить test_order_management_system.hpp
+//  - OMS Tests:  где оставить test_order_management_module.hpp
 //  - OMS Tests:  test_support нужно перести куда то ??
-
-
-
-// TODO:
-//  - Raname OrderManagementSystem -> OrderManagementModule
 
 int main([[maybe_unused]] const int argc,
         [[maybe_unused]] char** argv)

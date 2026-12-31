@@ -7,8 +7,8 @@ Description : OMS test fixture
 
 #pragma once
 
-#include "order_management_system.hpp"
-#include "test_order_management_system.hpp"
+#include "order_management_module.hpp"
+#include "test_order_management_module.hpp"
 
 #include <chrono>
 #include <stdexcept>
@@ -165,8 +165,8 @@ namespace trading::tests
         common::CVQueue<execution::ExecutionCommand> executionCommandQueue {};
         common::CVQueue<strategy::StrategyEvent> strategyEventsQueue {};
 
-        order_management::OrderManagementSystem oms;
-        TestOrderManagementSystem accessor;
+        order_management::OrderManagementModule oms;
+        TestOrderManagementModule accessor;
 
         bool stopped {};
     };

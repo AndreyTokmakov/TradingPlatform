@@ -1,5 +1,5 @@
 
-#include "order_management_system.hpp"
+#include "order_management_module.hpp"
 #include "logger_factory.hpp"
 
 #include <ranges>
@@ -59,7 +59,7 @@ namespace
 
 namespace trading::order_management
 {
-    OrderManagementSystem::OrderManagementSystem(const OmsSettings& settings,
+    OrderManagementModule::OrderManagementModule(const OmsSettings& settings,
                                                  common::CVQueue<StrategyOrderCommand>& queueStrategyOrderCmd,
                                                  common::CVQueue<ExecutionResult>& queueExecutionResult,
                                                  common::CVQueue<execution::ExecutionCommand>& queueExecutionCommand,
@@ -77,22 +77,22 @@ namespace trading::order_management
     {
     }
 
-    OrderManagementSystem::~OrderManagementSystem()
+    OrderManagementModule::~OrderManagementModule()
     {
         stop();
     }
 
-    void OrderManagementSystem::publishExecutionCommand(const execution::ExecutionCommand &command) const
+    void OrderManagementModule::publishExecutionCommand(const execution::ExecutionCommand &command) const
     {
         executionCommandQueue.push(command);
     }
 
-    void OrderManagementSystem::publishStrategyEvent(strategy::StrategyEvent event) const
+    void OrderManagementModule::publishStrategyEvent(strategy::StrategyEvent event) const
     {
         strategyEventsQueue.push(std::move(event));
     }
 
-    void OrderManagementSystem::publishOrderEvent(const Order& order) const
+    void OrderManagementModule::publishOrderEvent(const Order& order) const
     {
         publishStrategyEvent(strategy::StrategyOrderEvent {
             .strategyId = order.strategyId,
@@ -102,7 +102,7 @@ namespace trading::order_management
         });
     }
 
-    void OrderManagementSystem::run()
+    void OrderManagementModule::run()
     {
         StrategyOrderCommand strategyEvent;
         ExecutionResult executionResult;
@@ -140,26 +140,26 @@ namespace trading::order_management
         }
     }
 
-    void OrderManagementSystem::stop() noexcept
+    void OrderManagementModule::stop() noexcept
     {
-        Worker<OrderManagementSystem>::stop();
+        Worker<OrderManagementModule>::stop();
     }
 
-    void OrderManagementSystem::process(const StrategyOrderCommand& event)
+    void OrderManagementModule::process(const StrategyOrderCommand& event)
     {
         std::visit([this](const auto& value) {
             process(value);
         }, event);
     }
 
-    void OrderManagementSystem::process(const ExecutionResult& executionResult)
+    void OrderManagementModule::process(const ExecutionResult& executionResult)
     {
         std::visit([this](const auto& value) {
             process(value);
         }, executionResult);
     }
 
-    void OrderManagementSystem::process(const OrderRequest& request)
+    void OrderManagementModule::process(const OrderRequest& request)
     {
         if (!isValid(request))
         {
@@ -227,7 +227,7 @@ namespace trading::order_management
         });
     }
 
-    void OrderManagementSystem::process(const OrderCancelRequest& request)
+    void OrderManagementModule::process(const OrderCancelRequest& request)
     {
         const auto iter = orders.find(request.orderId);
         if (iter == orders.end())
@@ -240,7 +240,7 @@ namespace trading::order_management
         cancelOrder(order);
     }
 
-    void OrderManagementSystem::process(const OrderReplaceRequest& request)
+    void OrderManagementModule::process(const OrderReplaceRequest& request)
     {
         const auto iter = orders.find(request.orderId);
         if (iter == orders.end())
@@ -293,7 +293,7 @@ namespace trading::order_management
         });
     }
 
-    void OrderManagementSystem::process(const OrderCancelAllRequest& request)
+    void OrderManagementModule::process(const OrderCancelAllRequest& request)
     {
         for (Order& order : orders | std::views::values)
         {
@@ -304,7 +304,7 @@ namespace trading::order_management
         }
     }
 
-    void OrderManagementSystem::process(const OrderMassReplaceRequest& request)
+    void OrderManagementModule::process(const OrderMassReplaceRequest& request)
     {
         if (!request.price.has_value() && !request.quantity.has_value())
             return;
@@ -322,7 +322,7 @@ namespace trading::order_management
         }
     }
 
-    void OrderManagementSystem::process(const ExecutionReport& report)
+    void OrderManagementModule::process(const ExecutionReport& report)
     {
         const auto iter = orders.find(report.clientOrderId);
         if (iter == orders.end())
@@ -404,7 +404,7 @@ namespace trading::order_management
         publishOrderEvent(order);
     }
 
-    void OrderManagementSystem::process(const OrderSubmissionEvent& event)
+    void OrderManagementModule::process(const OrderSubmissionEvent& event)
     {
         if (event.response.has_value() && event.response->clientOrderId != event.orderId){
             return;
@@ -434,7 +434,7 @@ namespace trading::order_management
         publishOrderEvent(order);
     }
 
-    void OrderManagementSystem::process(const OrderCancellationEvent& event)
+    void OrderManagementModule::process(const OrderCancellationEvent& event)
     {
         const auto iter = orders.find(event.orderId);
         if (iter == orders.end())
@@ -466,7 +466,7 @@ namespace trading::order_management
         publishOrderEvent(order);
     }
 
-    void OrderManagementSystem::process(const OrderReplacementEvent& event)
+    void OrderManagementModule::process(const OrderReplacementEvent& event)
     {
         const auto iter = orders.find(event.orderId);
         if (iter == orders.end())
@@ -500,7 +500,7 @@ namespace trading::order_management
         publishOrderEvent(order);
     }
 
-    void OrderManagementSystem::cancelOrder(Order& order)
+    void OrderManagementModule::cancelOrder(Order& order)
     {
         if (order.status != OrderStatus::New &&
             order.status != OrderStatus::PartiallyFilled)
@@ -520,12 +520,12 @@ namespace trading::order_management
         });
     }
 
-    OrderId OrderManagementSystem::nextOrderId() noexcept
+    OrderId OrderManagementModule::nextOrderId() noexcept
     {
         return nextOrderIdValue++;
     }
 
-    bool OrderManagementSystem::isValid(const OrderRequest& request) noexcept
+    bool OrderManagementModule::isValid(const OrderRequest& request) noexcept
     {
         if (request.instrument == 0)
             return false;
@@ -558,7 +558,7 @@ namespace trading::order_management
         return true;
     }
 
-    bool OrderManagementSystem::isOpen(const Order& order) noexcept
+    bool OrderManagementModule::isOpen(const Order& order) noexcept
     {
         switch (order.status)
         {
@@ -579,7 +579,7 @@ namespace trading::order_management
         return false;
     }
 
-    bool OrderManagementSystem::isTerminal(const OrderStatus status) noexcept
+    bool OrderManagementModule::isTerminal(const OrderStatus status) noexcept
     {
         switch (status)
         {
@@ -600,8 +600,7 @@ namespace trading::order_management
         return false;
     }
 
-    OrderStatus OrderManagementSystem::statusAfterCancelRejection(
-        const Order& order) noexcept
+    OrderStatus OrderManagementModule::statusAfterCancelRejection(const Order& order) noexcept
     {
         if (order.filledQuantity >= order.quantity)
             return OrderStatus::Filled;
@@ -612,8 +611,7 @@ namespace trading::order_management
         return OrderStatus::New;
     }
 
-    OrderStatus OrderManagementSystem::statusAfterReplaceRejection(
-        const Order& order) noexcept
+    OrderStatus OrderManagementModule::statusAfterReplaceRejection(const Order& order) noexcept
     {
         if (order.filledQuantity >= order.quantity)
             return OrderStatus::Filled;

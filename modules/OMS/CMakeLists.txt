@@ -1,6 +1,6 @@
 add_library(OMSModule
     STATIC
-        src/order_management_system.cpp
+        src/order_management_module.cpp
         src/position/position.cpp
         src/position/position_manager.cpp
         src/risk/risk_manager.cpp

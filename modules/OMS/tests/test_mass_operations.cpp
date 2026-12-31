@@ -29,9 +29,9 @@ namespace oms::mass_operations
     using execution::CreateOrderCommand;
     using execution::OrderCancellationCommand;
 
-    using order_management::OrderManagementSystem;
+    using order_management::OrderManagementModule;
 
-    // Empty OrderManagementSystem with mass operations should not crash
+    // Empty OrderManagementModule with mass operations should not crash
     void testEmptySystemCancellation()
     {
         OmsFixture fixture;

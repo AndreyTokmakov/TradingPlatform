@@ -1199,7 +1199,7 @@ namespace oms::order_modification
      *
      * Note:
      * This test exposes the missing strategy ownership check in the current
-     * OrderManagementSystem::process(const OrderReplaceRequest&) implementation.
+     * OrderManagementModule::process(const OrderReplaceRequest&) implementation.
      */
     void TestReplaceOrderStrategyOwnership()
     {

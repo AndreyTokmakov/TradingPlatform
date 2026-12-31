@@ -21,7 +21,7 @@
 
 namespace trading::tests
 {
-    class TestOrderManagementSystem;
+    class TestOrderManagementModule;
 }
 
 namespace trading::order_management
@@ -40,24 +40,24 @@ namespace trading::order_management
         risk::RiskLimits riskLimits {};
     };
 
-    class OrderManagementSystem final : public common::Worker<OrderManagementSystem>
+    class OrderManagementModule final : public common::Worker<OrderManagementModule>
     {
-        friend class trading::tests::TestOrderManagementSystem;
+        friend class trading::tests::TestOrderManagementModule;
 
     public:
-        OrderManagementSystem(const OmsSettings& settings,
+        OrderManagementModule(const OmsSettings& settings,
                               common::CVQueue<order_management::StrategyOrderCommand>& queueStrategyOrderCmd,
                               common::CVQueue<execution::ExecutionResult>& queueExecutionResult,
                               common::CVQueue<execution::ExecutionCommand>& queueExecutionCommand,
                               common::CVQueue<strategy::StrategyEvent>& queueStrategyEvents);
 
-        ~OrderManagementSystem();
+        ~OrderManagementModule();
 
-        OrderManagementSystem(const OrderManagementSystem&) = delete;
-        OrderManagementSystem& operator=(const OrderManagementSystem&) = delete;
+        OrderManagementModule(const OrderManagementModule&) = delete;
+        OrderManagementModule& operator=(const OrderManagementModule&) = delete;
 
-        OrderManagementSystem(OrderManagementSystem&&) = delete;
-        OrderManagementSystem& operator=(OrderManagementSystem&&) = delete;
+        OrderManagementModule(OrderManagementModule&&) = delete;
+        OrderManagementModule& operator=(OrderManagementModule&&) = delete;
 
         void run();
 

@@ -88,14 +88,14 @@ TradingPlatform/
 │   │   ├── include/
 │   │   │   └── trading/
 │   │   │       └── order_management/
-│   │   │           ├── order_management_system.hpp
+│   │   │           ├── order_management_module.hpp
 │   │   │           ├── model/
 │   │   │           │   ├── order.hpp
 │   │   │           │   └── gateway_event.hpp
 │   │   │           └── interfaces/
 │   │   │
 │   │   ├── src/
-│   │   │   ├── order_management_system.cpp
+│   │   │   ├── order_management_module.cpp
 │   │   │   │
 │   │   │   ├── position/
 │   │   │   │   ├── position.hpp
