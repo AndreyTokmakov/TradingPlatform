@@ -1,9 +1,9 @@
 add_library(StrategyModule
     STATIC
-        src/signal.hpp
         src/imbalance_strategy.cpp
-        src/strategy_module.hpp
         src/strategy_module.cpp
+        include/signal.hpp
+        include/strategy_module.hpp
 )
 
 target_include_directories(StrategyModule

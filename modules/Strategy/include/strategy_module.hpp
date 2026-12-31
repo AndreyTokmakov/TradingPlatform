@@ -15,7 +15,7 @@ Description : Executes strategy processing on the strategy thread.
 #include "MarketData/market_event.hpp"
 #include "Strategy/strategy_event.hpp"
 #include "Strategy/strategy_order_command.hpp"
-#include "imbalance_strategy.hpp"
+#include "../src/imbalance_strategy.hpp"
 
 namespace trading::strategy
 {
