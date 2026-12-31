@@ -72,8 +72,9 @@ namespace trading::order_management
         executionResultQueue { queueExecutionResult },
         executionCommandQueue { queueExecutionCommand },
         strategyEventsQueue { queueStrategyEvents },
-
-        logger { logging::LoggerFactory::getLogger() }
+        logger {
+            logging::LoggerFactory::getLogger()
+        }
     {
     }
 

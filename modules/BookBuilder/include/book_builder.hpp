@@ -39,9 +39,9 @@ namespace trading::order_book
         };
 
     public:
-        BookBuilder(InstrumentId instrument,
-                    OrderBook& orderBook,
-                    MarketEventDispatcher& eventDispatche) noexcept;
+        BookBuilder(InstrumentId instrument_id,
+                    OrderBook& order_book,
+                    MarketEventDispatcher& event_dispatcher) noexcept;
 
         [[nodiscard]]
         UpdateResult applySnapshot(const Snapshot& snapshot) const;

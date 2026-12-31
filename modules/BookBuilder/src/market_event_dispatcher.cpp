@@ -9,10 +9,10 @@ Description : Dispatches MarketEvents to independent pipeline consumers.
 
 namespace trading::market_data
 {
-    MarketEventDispatcher::MarketEventDispatcher(common::Queue<MarketEvent>& strategyQueue,
-                                                 common::Queue<recording::RecordingEvent>& recordingEventQueue) noexcept:
-        strategyQueue { strategyQueue },
-        recordingEventQueue { recordingEventQueue }
+    MarketEventDispatcher::MarketEventDispatcher(common::Queue<MarketEvent>& strategy_queue,
+                                                 common::Queue<recording::RecordingEvent>& recording_event_queue) noexcept:
+        strategyQueue { strategy_queue },
+        recordingEventQueue { recording_event_queue }
     {
     }
 

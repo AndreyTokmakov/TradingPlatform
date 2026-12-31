@@ -19,8 +19,8 @@ namespace trading::market_data
     class MarketEventDispatcher final
     {
     public:
-        MarketEventDispatcher(common::Queue<MarketEvent>& strategyQueue,
-                              common::Queue<recording::RecordingEvent>& recordingEventQueue) noexcept;
+        MarketEventDispatcher(common::Queue<MarketEvent>& strategy_queue,
+                              common::Queue<recording::RecordingEvent>& recording_event_queue) noexcept;
 
         void onMarketEvent(const MarketEvent& event) const;
 

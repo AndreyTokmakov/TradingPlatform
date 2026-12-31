@@ -9,12 +9,12 @@ Description : book_builder.cpp
 
 namespace trading::order_book
 {
-    BookBuilder::BookBuilder(const InstrumentId instrument,
-                            OrderBook& orderBook,
-                            MarketEventDispatcher& eventDispatche) noexcept :
-        instrument { instrument },
-        orderBook { orderBook },
-        eventDispatcher { eventDispatche }
+    BookBuilder::BookBuilder(const InstrumentId instrument_id,
+                            OrderBook& order_book,
+                            MarketEventDispatcher& event_dispatcher) noexcept :
+        instrument { instrument_id },
+        orderBook { order_book },
+        eventDispatcher { event_dispatcher }
     {
     }
 
